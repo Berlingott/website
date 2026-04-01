@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Simon Duchesne</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="assets/css/style.css" />
+  </head>
+  <body>
+
+    <!--
+      ÉLÉMENT A — Le canvas 3D
+      C'est ici que Three.js va dessiner les sphères 3D
+      et les lignes animées. Three.js prend ce <canvas>
+      et le remplit avec du contenu WebGL (3D via le GPU).
+      L'id="bg" nous permet de le cibler en CSS et en JS.
+    -->
+    <canvas id="bg"></canvas>
+
+    <!--
+      ÉLÉMENT B — La couche d'interface (UI)
+      Ce <div> flotte PAR-DESSUS le canvas 3D grâce au CSS
+      (position: absolute, z-index plus élevé).
+      Il contient les étiquettes texte des noeuds cliquables.
+    -->
+    <div id="ui">
+
+      <!--
+        Les étiquettes (.label) correspondent chacune
+        à une sphère 3D. Le JS va les positionner dynamiquement
+        en synchronisant leur position avec celle de la sphère.
+
+        data-node="..." : identifiant unique de chaque noeud.
+        On s'en sert dans mindmap.js pour savoir quel noeud
+        a été cliqué.
+
+        data-url="..." : si présent, un clic ouvre ce lien
+        dans un nouvel onglet.
+      -->
+
+      <!-- Noeud racine -->
+      <div class="label root" data-node="root">Simon Duchesne</div>
+
+      <!-- Noeuds enfants (niveau 1) --> 
+      <div class="label child" data-node="hobbies">Intérêts</div>
+      <div class="label child" data-node="Network">Réseaux</div>
+      <div class="label child" data-node="Profession">Profession</div>
+      <div class="label child" data-node="project">Projets</div>
+      <div class="label child panel-node" data-node="thiswebsite">❝Ce site❞</div>
+
+      <!-- Noeuds petits-enfants : Profession (niveau 2) -->
+      <div class="label grandchild link" data-node="pro-notes" data-url="https://obsidian.md/">Notes ↗</div>
+      <div class="label grandchild" data-node="skills">Ressources</div>
+      
+      <!-- Noeuds petits-enfants : Profession - Ressources (niveau 3) -->
+        <div class="label great-grandchild link" data-node="res1" data-url="https://www.youtube.com/@AliAbdaal">Ali Abdaal ↗</div>
+
+
+      <!-- Noeuds petits-enfants : Hobbies (niveau 2) -->
+      <div class="label grandchild" data-node="Photography">Photographie</div>
+      <div class="label grandchild" data-node="Film">Film</div>
+      <div class="label grandchild" data-node="Reading">Lecture</div>
+      <div class="label grandchild" data-node="Boardgames">Boardgames</div>
+      <div class="label grandchild" data-node="Training">Entrainement</div>
+      <div class="label grandchild" data-node="Cooking">Cuisine</div>
+      <div class="label grandchild" data-node="Cocktail">Cocktail</div>
+      <div class="label grandchild" data-node="MyCardGame">Mon jeu de cartes</div>
+      <div class="label grandchild" data-node="Impression3D">Impression 3D</div>
+
+
+      <!-- Noeuds petits-enfants : Hobbies - Photographie (niveau 3) -->
+      <div class="label great-grandchild" data-node="MaGalerie">Ma Galerie</div>
+      <div class="label great-grandchild" data-node="BestArtistsPhoto">Meilleures artistes</div>
+      <div class="label great-grandchild link" data-node="instagram"data-url="https://instagram.com/">Instagram ↗</div>
+
+
+      <!-- Noeuds petits-enfants : Hobbies - Photographie - Artistes (niveau 4) -->
+        <div class="label great-great-grandchild link" data-node="BestArtistsPhoto1" data-url="https://www.liamwong.com/">Liam Wong ↗</div>
+        <div class="label great-great-grandchild link" data-node="BestArtistsPhoto2" data-url="http://www.toddhido.com/">Todd Hido ↗</div>
+        <div class="label great-great-grandchild link" data-node="BestArtistsPhoto3" data-url="https://www.sugimotohiroshi.com/artworks">Hiroshi Sugimoto ↗</div>
+        <div class="label great-great-grandchild link" data-node="BestArtistsPhoto4" data-url="https://www.michaelkenna.com/imagearchive.php">Michael Kenna ↗</div>
+        <div class="label great-great-grandchild link" data-node="BestArtistsPhoto5" data-url="https://rinkokawauchi.com/en/articles/">Rinko Kawauchi ↗</div>
+
+      <!-- Noeuds petits-enfants : Hobbies - Film (niveau 3) -->
+      <div class="label great-grandchild link" data-node="letterboxd" data-url="https://letterboxd.com/Berlingott/">Letterboxd ↗</div>
+      <!-- Noeuds petits-enfants : Hobbies - Lecture (niveau 3) -->
+         <div class="label great-grandchild link" data-node="goodreads" data-url="https://www.goodreads.com/user/show/135985289-simon-duchesne">Goodreads ↗</div>
+      <!-- Noeuds petits-enfants : Hobbies - Boardgames (niveau 3) -->
+         <div class="label great-grandchild link" data-node="boardgamegeek" data-url="https://boardgamegeek.com/profile/berlingott">BoardGameGeek ↗</div>
+         <div class="label great-grandchild link" data-node="boardgamegeekmygames" data-url="https://boardgamegeek.com/collection/user/berlingott?subtype=boardgame&own=1&ff=1">Ma collection ↗</div>
+         <div class="label great-grandchild link" data-node="boardgamegeekmygames" data-url="https://boardgamegeek.com/threads/user/3914088?forumname=reviews&parenttype=boardgame&sort=recent">Mes critiques ↗</div>
+
+      <!-- Noeuds petits-enfants : Hobbies - Entrainement (niveau 3) -->
+      <div class="label great-grandchild link" data-node="hevy" data-url="https://hevy.com/user/berlingot">Hevy ↗</div>
+
+      <!-- Noeuds petits-enfants : Hobbies - Cuisine (niveau 3) -->
+      <div class="label child panel-node" data-node="ButterChicken">❝Poulet au Beurre❞</div>
+
+      <!-- Noeuds petits-enfants : Hobbies - Cocktail (niveau 3) -->
+      <div class="label child panel-node" data-node="WhiskeySour">❝Whiskey Sour❞</div>
+      <div class="label child panel-node" data-node="OldFashioned">❝Old Fashioned❞</div>
+      <div class="label child panel-node" data-node="PaperPlane">❝Paper Plane❞</div>
+      <div class="label child panel-node" data-node="RamosGinFizz">❝Ramos Gin Fizz❞</div>
+      <div class="label child panel-node" data-node="CoffeeMartini">❝Martini au Café❞</div>
+      <div class="label child panel-node" data-node="MoscewMule">❝Moscew Mule❞</div>
+      <div class="label child panel-node" data-node="PincheChivo">❝Pinche Chivo❞</div>
+      <div class="label child panel-node" data-node="AssassinSerin">❝Assassin Serin❞</div>
+      <div class="label child panel-node" data-node="Vesper">❝Vesper❞</div>
+
+      <!-- Noeuds petits-enfants : Hobbies - Mon jeu de cartes (niveau 3) -->
+      <div class="label great-grandchild link" data-node="mycardgame-yt" data-url="https://www.youtube.com/@Berlingott">Berlingott ↗</div>
+      <!-- Noeuds petits-enfants : Hobbies - Impression 3D (niveau 3) -->
+      <div class="label great-grandchild link" data-node="3dprinting-yt" data-url="https://www.thingiverse.com/Berlingot/designs">Thingverse ↗</div>
+
+      <!-- Noeuds petits-enfants : Network (niveau 2) — avec URL -->
+      <div class="label grandchild link" data-node="linkedin" data-url="https://www.linkedin.com/in/simonduchesneca/">LinkedIn ↗</div>
+      <div class="label grandchild link" data-node="github" data-url="https://github.com/berlingott">GitHub ↗</div>
+      <div class="label grandchild link" data-node="email"><a href="mailto:contact@simonduchesne.ca?subject=J'ai vu votre site web!">contact@simonduchesne.ca</a></div>
+    </div>
+
+    <!--
+      Three.js : la librairie 3D (r128 = version stable).
+      On la charge depuis notre propre fichier local pour
+      éviter une dépendance réseau en production.
+    -->
+    <!-- ÉLÉMENT C — Panel explicatif (glisse depuis la droite) -->
+    <div id="panel" aria-hidden="true">
+      <button id="panel-close">✕</button>
+      <h2 id="panel-title"></h2>
+      <div id="panel-body"></div>
+    </div>
+
+    <script src="assets/js/three.min.js"></script>
+    <script src="assets/js/mindmap.js"></script>
+  </body>
+</html>

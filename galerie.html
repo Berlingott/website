@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Galerie — Simon Duchesne</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+    <style>
+      *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+      body {
+        background: #0a0a0f;
+        overflow: hidden;
+        width: 100vw;
+        height: 100vh;
+        font-family: 'DM Sans', sans-serif;
+      }
+
+      #bg {
+        position: fixed;
+        top: 0; left: 0;
+        width: 100%; height: 100%;
+      }
+
+      /* Bouton retour */
+      #btn-retour {
+        position: fixed;
+        top: 24px;
+        left: 28px;
+        z-index: 20;
+        background: rgba(10, 10, 20, 0.7);
+        border: 1px solid rgba(255,255,255,0.15);
+        color: rgba(241,245,249,0.6);
+        font-family: 'DM Sans', sans-serif;
+        font-size: 13px;
+        letter-spacing: 0.05em;
+        padding: 8px 18px;
+        border-radius: 999px;
+        cursor: pointer;
+        backdrop-filter: blur(10px);
+        transition: color 0.2s, border-color 0.2s;
+      }
+      #btn-retour:hover { color: #f1f5f9; border-color: rgba(255,255,255,0.35); }
+
+      /* Étiquette photo (titre + description) */
+      #photo-label {
+        position: fixed;
+        bottom: 48px;
+        left: 50%;
+        transform: translateX(-50%);
+        text-align: center;
+        z-index: 20;
+        pointer-events: none;
+        opacity: 0;
+        transition: opacity 0.4s ease;
+        max-width: 480px;
+      }
+      #photo-label.visible { opacity: 1; }
+
+      #photo-label h3 {
+        font-size: 16px;
+        font-weight: 500;
+        color: #f1f5f9;
+        letter-spacing: 0.04em;
+        margin-bottom: 6px;
+      }
+      #photo-label p {
+        font-size: 13px;
+        font-weight: 300;
+        color: rgba(241,245,249,0.5);
+        line-height: 1.6;
+      }
+
+      /* Indication défilement */
+      #hint {
+        position: fixed;
+        bottom: 28px;
+        right: 28px;
+        font-size: 11px;
+        color: rgba(241,245,249,0.2);
+        letter-spacing: 0.08em;
+        z-index: 20;
+        animation: fadeout 1s ease 5s forwards;
+      }
+      @keyframes fadeout { to { opacity: 0; } }
+
+      /* Overlay plein écran */
+      #overlay {
+        position: fixed;
+        inset: 0;
+        z-index: 50;
+        background: rgba(0,0,0,0);
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 24px;
+        opacity: 0;
+        pointer-events: none;
+        transition: opacity 0.35s ease, background 0.35s ease;
+      }
+      #overlay.open {
+        opacity: 1;
+        pointer-events: auto;
+        background: rgba(0,0,0,0.92);
+      }
+      #overlay img, #overlay .ph {
+        max-width: 85vw;
+        max-height: 72vh;
+        object-fit: contain;
+        border: 1px solid rgba(255,255,255,0.1);
+      }
+      #overlay .ph {
+        width: 480px;
+        height: 360px;
+        background: #2d2d3a;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: rgba(241,245,249,0.15);
+        font-size: 13px;
+        letter-spacing: 0.1em;
+      }
+      #overlay-titre {
+        font-size: 18px;
+        font-weight: 500;
+        color: #f1f5f9;
+        letter-spacing: 0.04em;
+      }
+      #overlay-desc {
+        font-size: 14px;
+        font-weight: 300;
+        color: rgba(241,245,249,0.5);
+        max-width: 480px;
+        text-align: center;
+        line-height: 1.7;
+      }
+      #overlay-fermer {
+        position: fixed;
+        top: 24px;
+        right: 28px;
+        background: transparent;
+        border: 1px solid rgba(255,255,255,0.15);
+        color: rgba(241,245,249,0.4);
+        font-family: 'DM Sans', sans-serif;
+        font-size: 18px;
+        padding: 4px 12px;
+        border-radius: 999px;
+        cursor: pointer;
+        transition: color 0.2s;
+      }
+      #overlay-fermer:hover { color: #f1f5f9; }
+    </style>
+  </head>
+  <body>
+    <canvas id="bg"></canvas>
+
+    <button id="btn-retour" onclick="history.back()">← Retour</button>
+
+    <div id="photo-label">
+      <h3 id="label-titre"></h3>
+      <p id="label-desc"></p>
+    </div>
+
+    <div id="hint">molette pour avancer · clic pour agrandir</div>
+
+    <!-- Overlay plein écran -->
+    <div id="overlay">
+      <button id="overlay-fermer">✕</button>
+      <div id="overlay-visuel"></div>
+      <div id="overlay-titre"></div>
+      <div id="overlay-desc"></div>
+    </div>
+
+    <script src="assets/js/three.min.js"></script>
+    <script src="assets/js/galerie.js"></script>
+  </body>
+</html>
